@@ -1,12 +1,14 @@
-# you know the usual stuff that needs to be ignored when committing
+# Ignore Gradle project-specific cache directory
+.gradle
 
-node_modules
+# Ignore Gradle build output directory
+build
 
+# Ignore Kotlin plugin data
+.kotlin
+
+# Ignore the bin folder vscode keeps creating
+bin
+
+# Ignore the config
 config.yml
-
-src/modules/exploits.js
-
-.git
-
-
-src/modules/custom_chat.js
