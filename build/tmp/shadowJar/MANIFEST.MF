@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Main-Class: land.chipmunk.parker2991.skibot.Main
+Multi-Release: true
+
