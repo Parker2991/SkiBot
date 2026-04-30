@@ -1,5 +1,8 @@
 {
     "java.configuration.updateBuildConfiguration": "interactive",
     "java.compile.nullAnalysis.mode": "automatic",
-    "java.jdt.ls.vmargs": ""
+    "java.jdt.ls.vmargs": "",
+    "terminal.integrated.gpuAcceleration": "off",
+    "editor.stickyScroll.enabled": false,
+    "java.server.launchMode": "Standard"
 }

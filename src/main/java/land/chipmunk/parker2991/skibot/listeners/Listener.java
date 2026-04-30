@@ -11,9 +11,9 @@ public interface Listener {
 
   default void packetError (PacketErrorEvent error) { }
 
-  default void packetReceived (Session Session, Packet packet) { }
+  default void packetReceived (Packet packet) { }
 
-  default void diguisedChatReceived (Component message) { }
+  default void disguisedChatReceived (Component message) { }
 
   default void playerChatReceived (Component message) { }
 
