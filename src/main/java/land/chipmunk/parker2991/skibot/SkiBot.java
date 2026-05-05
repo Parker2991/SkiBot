@@ -15,6 +15,7 @@ import org.geysermc.mcprotocollib.network.event.session.DisconnectingEvent;
 import org.geysermc.mcprotocollib.network.event.session.PacketErrorEvent;
 import org.geysermc.mcprotocollib.network.event.session.SessionAdapter;
 
+
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -32,14 +33,25 @@ public class SkiBot extends SessionAdapter {
 
   public ChatModule chat;
 
+  public ConsoleModule console;
+
+  public ServerDataModule serverData;
+
   public SkiBot (Configuration config) {
     server = config.server;
 
     createClient(config);
+
+    this.console = new ConsoleModule(this);
+  }
+
+  private void loadModules () {
+    this.chat = new ChatModule(this);
   }
 
   private void loadPacketClasses () {
     new ChatPackets(this);
+    this.serverData = new ServerDataModule(this);
   }
 
   private void createClient (Configuration config) {
@@ -57,8 +69,10 @@ public class SkiBot extends SessionAdapter {
     client.addListener(this);
 
     client.connect(false);
-    
+
     loadPacketClasses();
+    
+    loadModules();
   };
 
   @Override
