@@ -2,22 +2,22 @@ package land.chipmunk.parker2991.skibot.modules;
 
 import land.chipmunk.parker2991.skibot.SkiBot;
 import land.chipmunk.parker2991.skibot.listeners.Listener;
-
-import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundCommandSuggestionsPacket;
-import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundCommandsPacket;
-import org.jline.console.impl.Builtins.Command;
-import org.geysermc.mcprotocollib.protocol.data.game.command.CommandNode;
-import org.geysermc.mcprotocollib.protocol.data.game.command.CommandType;
- 
 import org.geysermc.mcprotocollib.network.packet.Packet;
+import org.geysermc.mcprotocollib.protocol.data.game.command.CommandNode;
+import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundCommandsPacket;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class ServerDataModule implements Listener {
+  public List<String> commands = new ArrayList<>();
   private SkiBot bot;
 
-  public List<String> commands = new ArrayList<>();
+  public ServerDataModule (SkiBot bot) {
+    this.bot = bot;
+
+    bot.ListenerManager.addListener(this);
+  }
 
   private void getServerCommands (ClientboundCommandsPacket packet) {
     CommandNode rootNodes = packet.getNodes()[0];
@@ -31,15 +31,8 @@ public class ServerDataModule implements Listener {
     }
   }
 
-
   @Override
   public void packetReceived (Packet packet) {
     if (packet instanceof ClientboundCommandsPacket) getServerCommands((ClientboundCommandsPacket) packet);
-  }
-
-  public ServerDataModule (SkiBot bot) {
-    this.bot = bot;
-
-    bot.ListenerManager.addListener(this);
   }
 }

@@ -4,8 +4,12 @@ description = "a minecraft java client bot for the server kaboom.pw"
 
 plugins {
   id("com.gradleup.shadow") version "9.2.2"
-  kotlin("jvm") version "2.3.10"
+  kotlin("jvm") version "2.3.21"
   application
+}
+
+kotlin {
+  jvmToolchain(25)
 }
 
 repositories {
@@ -16,7 +20,7 @@ repositories {
   maven("https://repo.opencollab.dev/maven-snapshots/")
 
   maven("https://jitpack.io/")
-  
+
   maven("https://repo.opencollab.dev/main/")
 
   maven("https://maven.maxhenkel.de/repository/public/")
@@ -35,7 +39,9 @@ dependencies {
 
   implementation("net.kyori:adventure-text-serializer-gson:4.26.1")
 
-  implementation("org.jline:jline:4.0.13:jdk11")
+  implementation("org.jline:jline:4.0.15:jdk11")
+
+  implementation("com.varabyte.kotter:kotter:1.3.0")
 }
 
 

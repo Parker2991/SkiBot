@@ -1,18 +1,21 @@
 package land.chipmunk.parker2991.skibot.packets;
 
 import land.chipmunk.parker2991.skibot.SkiBot;
-import land.chipmunk.parker2991.skibot.listeners.*;
-import land.chipmunk.parker2991.skibot.utility.ComponentUtility;
-
-import org.geysermc.mcprotocollib.network.packet.Packet;
-import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundPlayerChatPacket;
-import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundDisguisedChatPacket;
-import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundSystemChatPacket;
-
+import land.chipmunk.parker2991.skibot.listeners.Listener;
 import net.kyori.adventure.text.Component;
+import org.geysermc.mcprotocollib.network.packet.Packet;
+import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundDisguisedChatPacket;
+import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundPlayerChatPacket;
+import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundSystemChatPacket;
 
 public class ChatPackets implements Listener {
   private SkiBot bot;
+
+  public ChatPackets (SkiBot bot) {
+    this.bot = bot;
+
+    bot.ListenerManager.addListener(this);
+  }
 
   @Override
   public void packetReceived (Packet packet) {
@@ -43,11 +46,5 @@ public class ChatPackets implements Listener {
     for (Listener listener : bot.ListenerManager.listeners) {
       listener.disguisedChatReceived(message);
     }
-  }
-
-  public ChatPackets (SkiBot bot) {
-    this.bot = bot;
-
-    bot.ListenerManager.addListener(this);
   }
 }

@@ -1,21 +1,20 @@
 package land.chipmunk.parker2991.skibot.listeners;
 
-import org.geysermc.mcprotocollib.network.Session;
-import org.geysermc.mcprotocollib.network.packet.Packet;
-import org.geysermc.mcprotocollib.network.event.session.PacketErrorEvent;
-
 import net.kyori.adventure.text.Component;
+import org.geysermc.mcprotocollib.network.Session;
+import org.geysermc.mcprotocollib.network.event.session.PacketErrorEvent;
+import org.geysermc.mcprotocollib.network.packet.Packet;
 
 public interface Listener {
-  default void packetSent (Session session, Packet packet) { }
+  default void packetSent (Session session, Packet packet) {}
 
-  default void packetError (PacketErrorEvent error) { }
+  default void packetError (PacketErrorEvent error) {}
 
-  default void packetReceived (Packet packet) { }
+  default void packetReceived (Packet packet) {}
 
-  default void disguisedChatReceived (Component message) { }
+  default void disguisedChatReceived (Component message) {}
 
-  default void playerChatReceived (Component message) { }
+  default void playerChatReceived (Component message) {}
 
-  default void systemChatReceived (Component message) { }
+  default void systemChatReceived (Component message) {}
 }

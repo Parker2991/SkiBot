@@ -1,15 +1,18 @@
 package land.chipmunk.parker2991.skibot.modules;
 
 import land.chipmunk.parker2991.skibot.SkiBot;
-
-import java.util.BitSet;
-import java.time.Instant;
-
 import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.ServerboundChatCommandPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.ServerboundChatPacket;
 
+import java.time.Instant;
+import java.util.BitSet;
+
 public class ChatModule {
   private SkiBot bot;
+
+  public ChatModule (SkiBot bot) {
+    this.bot = bot;
+  }
 
   public void message (String message) {
     bot.client.send(
@@ -31,9 +34,5 @@ public class ChatModule {
         command
       )
     );
-  }
-  
-  public ChatModule (SkiBot bot) {
-    this.bot = bot;
   }
 }

@@ -1,24 +1,23 @@
 package land.chipmunk.parker2991.skibot;
 
-import land.chipmunk.parker2991.skibot.listeners.*;
-import land.chipmunk.parker2991.skibot.modules.*;
-import land.chipmunk.parker2991.skibot.packets.*;
-
-import org.geysermc.mcprotocollib.protocol.MinecraftProtocol;
-import org.geysermc.mcprotocollib.network.session.ClientNetworkSession;
-import org.geysermc.mcprotocollib.network.factory.ClientNetworkSessionFactory;
-import org.geysermc.mcprotocollib.network.packet.Packet;
-import org.geysermc.mcprotocollib.network.session.ClientNetworkSession;
+import land.chipmunk.parker2991.skibot.listeners.Listener;
+import land.chipmunk.parker2991.skibot.listeners.ListenerManager;
+import land.chipmunk.parker2991.skibot.modules.ChatModule;
+import land.chipmunk.parker2991.skibot.modules.ConsoleModule;
+import land.chipmunk.parker2991.skibot.modules.ServerDataModule;
+import land.chipmunk.parker2991.skibot.packets.ChatPackets;
 import org.geysermc.mcprotocollib.network.Session;
 import org.geysermc.mcprotocollib.network.event.session.DisconnectedEvent;
 import org.geysermc.mcprotocollib.network.event.session.DisconnectingEvent;
 import org.geysermc.mcprotocollib.network.event.session.PacketErrorEvent;
 import org.geysermc.mcprotocollib.network.event.session.SessionAdapter;
+import org.geysermc.mcprotocollib.network.factory.ClientNetworkSessionFactory;
+import org.geysermc.mcprotocollib.network.packet.Packet;
+import org.geysermc.mcprotocollib.network.session.ClientNetworkSession;
+import org.geysermc.mcprotocollib.protocol.MinecraftProtocol;
 
-
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.ScheduledExecutorService;
 
 public class SkiBot extends SessionAdapter {
   public ListenerManager ListenerManager = new ListenerManager();
@@ -59,21 +58,23 @@ public class SkiBot extends SessionAdapter {
     MinecraftProtocol protocol = new MinecraftProtocol(server.username);
 
     client = ClientNetworkSessionFactory.factory()
-      .setAddress(
-         server.host,
-         server.port
-      )
-      .setProtocol(protocol)
-      .create();
-    
+               .setAddress(
+                 server.host,
+                 server.port
+               )
+               .setProtocol(protocol)
+               .create();
+
     client.addListener(this);
 
     client.connect(false);
 
     loadPacketClasses();
-    
+
     loadModules();
-  };
+  }
+
+  ;
 
   @Override
   public void packetReceived (Session session, Packet packet) {
@@ -96,6 +97,6 @@ public class SkiBot extends SessionAdapter {
 
   @Override
   public void disconnecting (DisconnectingEvent event) {
-  
+
   }
 }
