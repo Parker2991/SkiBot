@@ -1,6 +1,8 @@
 package land.chipmunk.parker2991.skibot;
 
 import land.chipmunk.parker2991.skibot.console.Console;
+import land.chipmunk.parker2991.skibot.modules.ConsoleModule;
+
 import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.Constructor;
@@ -43,13 +45,14 @@ public class Main {
     try {
       config = loadConfig();
 
-      new Console();
+      final SkiBot client = new SkiBot(config);
 
-      //final SkiBot client = new SkiBot(config);
+      synchronized(obj) {
+        obj.wait();
+      }
 
-      // synchronized(obj) {
-      // obj.wait();
-      //};
+      new ConsoleModule(client);
+
 
     } catch (Exception error) {
       System.out.println(error.getMessage());

@@ -14,7 +14,7 @@ public class ChatPackets implements Listener {
   public ChatPackets (SkiBot bot) {
     this.bot = bot;
 
-    bot.ListenerManager.addListener(this);
+    bot.listenerManager.addListener(this);
   }
 
   @Override
@@ -27,7 +27,7 @@ public class ChatPackets implements Listener {
   private void playerChat (ClientboundPlayerChatPacket packet) {
     Component unsignedContent = packet.getUnsignedContent();
 
-    for (Listener listener : bot.ListenerManager.listeners) {
+    for (Listener listener : bot.listenerManager.listeners) {
       listener.playerChatReceived(unsignedContent);
     }
   }
@@ -35,7 +35,7 @@ public class ChatPackets implements Listener {
   private void systemChat (ClientboundSystemChatPacket packet) {
     Component message = packet.getContent();
 
-    for (Listener listener : bot.ListenerManager.listeners) {
+    for (Listener listener : bot.listenerManager.listeners) {
       listener.systemChatReceived(message);
     }
   }
@@ -43,7 +43,7 @@ public class ChatPackets implements Listener {
   private void disguisedChat (ClientboundDisguisedChatPacket packet) {
     Component message = packet.getMessage();
 
-    for (Listener listener : bot.ListenerManager.listeners) {
+    for (Listener listener : bot.listenerManager.listeners) {
       listener.disguisedChatReceived(message);
     }
   }

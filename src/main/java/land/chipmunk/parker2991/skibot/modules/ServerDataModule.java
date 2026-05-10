@@ -16,7 +16,7 @@ public class ServerDataModule implements Listener {
   public ServerDataModule (SkiBot bot) {
     this.bot = bot;
 
-    bot.ListenerManager.addListener(this);
+    bot.listenerManager.addListener(this);
   }
 
   private void getServerCommands (ClientboundCommandsPacket packet) {

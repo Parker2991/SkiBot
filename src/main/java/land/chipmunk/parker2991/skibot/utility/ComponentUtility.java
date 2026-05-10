@@ -58,7 +58,7 @@ public final class ComponentUtility {
              .complexMapper(KeybindComponent.class, ComponentUtility::mapKeybind)
              .mapper(SelectorComponent.class, SelectorComponent::pattern)
              .complexMapper(TranslatableComponent.class, ComponentUtility::mapTranslatable)
-             .unknownMapper(_ -> "")
+             .unknownMapper(e -> "")
              .nestingLimit(MAX_DEPTH) //max depth for nested mapper calls
              .build();
   }
@@ -203,7 +203,7 @@ public final class ComponentUtility {
           throw new IllegalArgumentException(); // Make sure no unescaped '%' remains
         result.add(Component.text(remaining));
       }
-    } catch (Exception _) {
+    } catch (Exception e) {
       //fallback: clear result and return the original string if any exception occurs
       result.clear();
       result.add(Component.text(format));
